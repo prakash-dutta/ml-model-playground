@@ -109,8 +109,16 @@ def render_app(task_override: str | None = None) -> None:
         [data-testid="stMain"] [data-testid="stDownloadButton"] button { background: #5369ec !important; border: 0 !important; color: #fff !important; }
         [data-testid="stMain"] [data-testid="stDownloadButton"] button * { color: #fff !important; fill: #fff !important; }
         [data-testid="stSidebar"] [data-testid="stExpander"] { background: #1b2b45 !important; border-color: #344664 !important; }
+        [data-testid="stSidebar"] [data-testid="stExpander"] details > summary { background: #243957 !important; color: #f5f7ff !important; -webkit-text-fill-color: #f5f7ff !important; border-radius: 12px !important; }
+        [data-testid="stSidebar"] [data-testid="stExpander"] details > summary *,
+        [data-testid="stSidebar"] [data-testid="stExpander"] details > summary [data-testid="stMarkdownContainer"] * { color: #f5f7ff !important; -webkit-text-fill-color: #f5f7ff !important; fill: #f5f7ff !important; opacity: 1 !important; }
+        [data-testid="stSidebar"] [data-testid="stExpander"] details > summary:hover { background: #30496e !important; }
         [data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stMarkdownContainer"],
-        [data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stMarkdownContainer"] * { color: #edf3ff !important; }
+        [data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stMarkdownContainer"] * { color: #edf3ff !important; -webkit-text-fill-color: #edf3ff !important; opacity: 1 !important; }
+        [data-testid="stSidebar"] div.stButton > button:not([kind="primary"]) { background: #263b60 !important; border: 1px solid #52698d !important; color: #f8fafc !important; -webkit-text-fill-color: #f8fafc !important; font-weight: 700 !important; }
+        [data-testid="stSidebar"] div.stButton > button:not([kind="primary"]) *,
+        [data-testid="stSidebar"] div.stButton > button:not([kind="primary"]) svg { color: #f8fafc !important; -webkit-text-fill-color: #f8fafc !important; fill: #f8fafc !important; opacity: 1 !important; }
+        [data-testid="stSidebar"] div.stButton > button:not([kind="primary"]):hover { background: #354e76 !important; border-color: #8094ff !important; }
         [data-testid="stSidebar"] .developer-card { padding: 1rem; border: 1px solid #3a4e70; border-radius: 18px; background: radial-gradient(circle at 90% 0%, rgba(91,108,238,.35), transparent 45%), linear-gradient(140deg,#1c2d4c,#182640); box-shadow: 0 10px 24px rgba(0,0,0,.22); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
         [data-testid="stSidebar"] .developer-card:hover { transform: translateY(-2px); border-color: #7586ff; box-shadow: 0 14px 28px rgba(0,0,0,.3); }
         [data-testid="stSidebar"] .developer-card-top { display: flex; align-items: center; gap: .75rem; }
