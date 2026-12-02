@@ -52,6 +52,7 @@ def render_app(task_override: str | None = None) -> None:
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
         [data-testid="stSidebarNav"] { display: none !important; }
         .stApp { background: #f4f7fb; color: #15223a; }
+        [data-testid="stAppViewContainer"], [data-testid="stMain"] { background-color: #f4f7fb !important; color: #17243b !important; }
         [data-testid="stMain"] { color: #15223a !important; }
         [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3,
         [data-testid="stMain"] p, [data-testid="stMain"] label,
@@ -67,15 +68,25 @@ def render_app(task_override: str | None = None) -> None:
         [data-testid="stHeader"] * { color: #edf3ff !important; }
         [data-testid="stHeader"] svg { fill: #edf3ff !important; }
         [data-testid="stSidebar"] [data-baseweb="select"] > div,
-        [data-testid="stMain"] [data-baseweb="select"] > div { background: #fff !important; border-color: #cbd5e1 !important; }
+        [data-testid="stMain"] [data-baseweb="select"] > div { background: #fff !important; background-color: #fff !important; border-color: #cbd5e1 !important; }
         [data-testid="stSidebar"] [data-baseweb="select"] *,
-        [data-testid="stMain"] [data-baseweb="select"] * { color: #17243b !important; }
-        [data-testid="stSidebar"] input, [data-testid="stMain"] input { color: #17243b !important; }
+        [data-testid="stMain"] [data-baseweb="select"] * { color: #17243b !important; -webkit-text-fill-color: #17243b !important; opacity: 1 !important; }
+        [data-testid="stSidebar"] [data-baseweb="select"] svg,
+        [data-testid="stMain"] [data-baseweb="select"] svg { fill: #17243b !important; color: #17243b !important; }
+        [data-baseweb="popover"] [role="listbox"],
+        [data-baseweb="popover"] [role="option"] { background: #fff !important; background-color: #fff !important; color: #17243b !important; -webkit-text-fill-color: #17243b !important; }
+        [data-testid="stSidebar"] input, [data-testid="stMain"] input,
+        [data-testid="stSidebar"] textarea, [data-testid="stMain"] textarea { background-color: #fff !important; color: #17243b !important; -webkit-text-fill-color: #17243b !important; opacity: 1 !important; }
+        [data-testid="stSidebar"] [data-baseweb="tag"], [data-testid="stMain"] [data-baseweb="tag"] { background: #5369ec !important; color: #fff !important; }
+        [data-testid="stSidebar"] [data-baseweb="tag"] *, [data-testid="stMain"] [data-baseweb="tag"] * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
         [data-testid="stSidebar"] [data-testid="stNumberInput"] div[data-baseweb="input"] { background: #fff !important; border-color: #cbd5e1 !important; }
         [data-testid="stSidebar"] [data-testid="stNumberInput"] input { background: #fff !important; color: #17243b !important; }
         [data-testid="stSidebar"] [data-testid="stNumberInput"] button { background: #f8fafc !important; color: #17243b !important; border-color: #cbd5e1 !important; }
         [data-testid="stSidebar"] [data-testid="stNumberInput"] button,
         [data-testid="stSidebar"] [data-testid="stNumberInput"] button * { color: #17243b !important; fill: #17243b !important; stroke: #17243b !important; opacity: 1 !important; }
+        [data-testid="stMain"] [data-testid="stAlert"] { background: #eaf3ff !important; border: 1px solid #bfdbfe !important; color: #173b70 !important; opacity: 1 !important; }
+        [data-testid="stMain"] [data-testid="stAlert"] *,
+        [data-testid="stMain"] [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * { color: #173b70 !important; -webkit-text-fill-color: #173b70 !important; opacity: 1 !important; }
         [data-testid="stSidebar"] [data-baseweb="tag"] { background: #5369ec !important; }
         [data-testid="stSidebar"] [data-baseweb="tag"] * { color: #fff !important; }
         .hero { padding: 1.7rem 2rem; border-radius: 22px; margin: .4rem 0 1.4rem;

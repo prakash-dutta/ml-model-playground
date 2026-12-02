@@ -37,6 +37,7 @@ st.markdown(
     .ml-creator-links a { padding:.3rem .5rem; border:1px solid #465d84; border-radius:8px; color:#eef2ff !important; font-size:.76rem; font-weight:700; text-decoration:none; }
     .ml-creator-links a:hover { background:#344a70; border-color:#8293ff; }
     .stApp { background: #f4f7fb; color: #17243b; }
+    [data-testid="stAppViewContainer"], [data-testid="stMain"] { background-color: #f4f7fb !important; color: #17243b !important; }
     [data-testid="stMain"] { color: #17243b !important; }
     [data-testid="stMain"] h2, [data-testid="stMain"] h3,
     [data-testid="stMain"] p, [data-testid="stMain"] label,
@@ -54,8 +55,9 @@ st.markdown(
     div.stButton > button { min-height: 3.3rem; border-radius: 12px; font-weight: 700; }
     [data-testid="stMain"] div.stButton > button[kind="primary"] { background: #4f46e5 !important; border: 0 !important; color: #fff !important; }
     [data-testid="stMain"] div.stButton > button[kind="primary"] * { color: #fff !important; }
-    [data-testid="stMain"] [data-testid="stAlert"] { background: #dbeafe; }
-    [data-testid="stMain"] [data-testid="stAlert"] * { color: #1e3a8a !important; }
+    [data-testid="stMain"] [data-testid="stAlert"] { background: #dbeafe !important; border: 1px solid #bfdbfe !important; color: #1e3a8a !important; opacity: 1 !important; }
+    [data-testid="stMain"] [data-testid="stAlert"] *,
+    [data-testid="stMain"] [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * { color: #1e3a8a !important; -webkit-text-fill-color: #1e3a8a !important; opacity: 1 !important; }
     </style>
     <div class="choice-hero">
       <div class="eyebrow">Interactive machine learning workspace</div>
