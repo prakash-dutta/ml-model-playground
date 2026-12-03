@@ -2,6 +2,7 @@
 
 import html
 from io import BytesIO
+from time import perf_counter
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -22,6 +23,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Lasso, LinearRegression, LogisticRegression, Ridge, SGDClassifier, SGDRegressor
 from sklearn.metrics import (
     accuracy_score,
+    balanced_accuracy_score,
     confusion_matrix,
     f1_score,
     mean_absolute_error,
@@ -500,11 +502,14 @@ def render_app(task_override: str | None = None) -> None:
             params = model_settings(algorithm, task)
             models_to_train = [algorithm]
         else:
-            if task == "Regression":
-                compare_defaults = ["Linear Regression", "Polynomial Regression", "Ridge Regression", "Random Forest Regressor", "Support Vector Regression (SVR)"]
-            else:
-                compare_defaults = ["Logistic Regression", "Decision Tree Classifier", "Random Forest Classifier", "Support Vector Classifier (SVC)", "K-Nearest Neighbors Classifier"]
-            models_to_train = st.multiselect("Models to compare", model_names, default=compare_defaults)
+            models_to_train = st.multiselect(
+                "Models to compare",
+                model_names,
+                default=model_names,
+                help="All algorithms start selected. Remove any you want to skip; every selected model uses the same test split.",
+                key=f"models_to_compare_{task}_all_v1",
+            )
+            st.caption("The app will recommend the strongest model by your chosen score after the comparison finishes.")
             algorithm = st.selectbox("Customize this model", models_to_train or model_names)
             params = model_settings(algorithm, task, compare_mode=True)
         test_fraction = st.slider("Test set size", 10, 40, 20, 5, format="%d%%") / 100
@@ -786,12 +791,15 @@ def render_app(task_override: str | None = None) -> None:
             try:
                 active_params = params if name == algorithm else {}
                 pipeline = build_pipeline(task, name, X_train, active_params, int(random_seed), len(X_train), imputation_settings)
+                fit_started = perf_counter()
                 pipeline.fit(X_train, y_train)
+                fit_seconds = perf_counter() - fit_started
                 pred = pipeline.predict(X_test)
                 if task == "Regression":
                     run_results[name] = {
                         "pipeline": pipeline,
                         "predictions": np.asarray(pred),
+                        "fit_seconds": fit_seconds,
                         "r2": float(r2_score(y_test, pred)) if len(y_test) > 1 else np.nan,
                         "mae": float(mean_absolute_error(y_test, pred)),
                         "rmse": float(np.sqrt(mean_squared_error(y_test, pred))),
@@ -800,7 +808,9 @@ def render_app(task_override: str | None = None) -> None:
                     run_results[name] = {
                         "pipeline": pipeline,
                         "predictions": np.asarray(pred, dtype=int),
+                        "fit_seconds": fit_seconds,
                         "accuracy": float(accuracy_score(y_test, pred)),
+                        "balanced_accuracy": float(balanced_accuracy_score(y_test, pred)),
                         "precision": float(precision_score(y_test, pred, average="weighted", zero_division=0)),
                         "recall": float(recall_score(y_test, pred, average="weighted", zero_division=0)),
                         "f1": float(f1_score(y_test, pred, average="weighted", zero_division=0)),
@@ -842,28 +852,76 @@ def render_app(task_override: str | None = None) -> None:
                 for name, error in failed_results.items():
                     st.error(f"{name}: {error}")
         if valid_results:
+            # Keep existing browser sessions usable when code updates while a prior run is open.
+            for result in valid_results.values():
+                result.setdefault("fit_seconds", np.nan)
+                if run["task"] == "Classification":
+                    result.setdefault(
+                        "balanced_accuracy",
+                        float(balanced_accuracy_score(run["y_test"], result["predictions"])),
+                    )
             if run["task"] == "Regression":
-                summary = pd.DataFrame([{"Model": name, "R²": result["r2"], "MAE": result["mae"], "RMSE": result["rmse"]} for name, result in valid_results.items()])
+                summary = pd.DataFrame([{"Model": name, "R²": result["r2"], "MAE": result["mae"], "RMSE": result["rmse"], "Fit time (s)": result["fit_seconds"]} for name, result in valid_results.items()])
                 metric_options = ["R²", "MAE", "RMSE"]
                 ascending_metrics = {"MAE", "RMSE"}
-                summary_format = {"R²": "{:.3f}", "MAE": "{:.3f}", "RMSE": "{:.3f}"}
+                summary_format = {"R²": "{:.3f}", "MAE": "{:.3f}", "RMSE": "{:.3f}", "Fit time (s)": "{:.2f}"}
             else:
-                summary = pd.DataFrame([{"Model": name, "Accuracy": result["accuracy"], "Precision (weighted)": result["precision"], "Recall (weighted)": result["recall"], "F1 (weighted)": result["f1"]} for name, result in valid_results.items()])
-                metric_options = ["Accuracy", "Precision (weighted)", "Recall (weighted)", "F1 (weighted)"]
+                summary = pd.DataFrame([{"Model": name, "Balanced accuracy": result["balanced_accuracy"], "F1 (weighted)": result["f1"], "Accuracy": result["accuracy"], "Precision (weighted)": result["precision"], "Recall (weighted)": result["recall"], "Fit time (s)": result["fit_seconds"]} for name, result in valid_results.items()])
+                metric_options = ["Balanced accuracy", "F1 (weighted)", "Accuracy", "Precision (weighted)", "Recall (weighted)"]
                 ascending_metrics = set()
-                summary_format = {metric: "{:.3f}" for metric in metric_options}
-            if len(summary) > 1:
-                st.markdown("#### Compare performance")
-                better_metric = st.selectbox("Rank models by", metric_options, help="R² and classification scores are better when higher; MAE/RMSE are better when lower.", key=f"rank_metric_{run['task']}")
+                summary_format = {**{metric: "{:.3f}" for metric in metric_options}, "Fit time (s)": "{:.2f}"}
+            recommended_model = None
+            if run["mode"] == "Compare models":
+                st.markdown("#### Model comparison and recommendation")
+                better_metric = st.selectbox("Rank models by", metric_options, help="R² and classification scores are better when higher; MAE/RMSE are better when lower. Choose the metric that best matches your goal.", key=f"rank_metric_{run['task']}")
                 ascending = better_metric in ascending_metrics
                 ordered = summary.sort_values(better_metric, ascending=ascending)
+                top_model = ordered.iloc[0]
+                recommended_model = str(top_model["Model"])
+                score_label = f"{top_model[better_metric]:.3f}"
+                st.success(f"Recommended for {better_metric}: {top_model['Model']} · score {score_label} · fit time {top_model['Fit time (s)']:.2f} seconds")
+                st.caption("The recommendation is based on this run’s held-out test split. Scores can change with a different split or metric.")
                 styled_ordered = style_light_table(ordered).format(summary_format)
                 st.dataframe(styled_ordered, use_container_width=True, hide_index=True)
+                st.download_button(
+                    "⬇️ Download model score table",
+                    ordered.to_csv(index=False).encode("utf-8"),
+                    "model_comparison_scores.csv",
+                    "text/csv",
+                )
                 bar = px.bar(ordered, x="Model", y=better_metric, color="Model", title=f"Models ranked by {better_metric}", text_auto=".3f", color_discrete_sequence=px.colors.qualitative.Bold)
                 bar.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), showlegend=False, plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=60, b=10))
                 st.plotly_chart(bar, use_container_width=True, theme=None)
 
-            display_model = st.selectbox("Explore predictions for", list(valid_results.keys()), index=0, key=f"display_model_{run['task']}")
+                st.markdown("#### Test predictions from every model")
+                prediction_rows = {"Test row": np.arange(1, len(run["y_test"]) + 1)}
+                if run["task"] == "Regression":
+                    prediction_rows[f"Actual · {run['target']}"] = run["y_test"].to_numpy()
+                    for model_name, model_result in valid_results.items():
+                        prediction_rows[f"{model_name} · prediction"] = model_result["predictions"]
+                else:
+                    prediction_rows[f"Actual · {run['target']}"] = run["y_test_display"].astype(str).to_numpy()
+                    for model_name, model_result in valid_results.items():
+                        prediction_rows[f"{model_name} · prediction"] = [run["class_names"][int(value)] for value in model_result["predictions"]]
+                all_model_predictions = pd.DataFrame(prediction_rows)
+                st.caption("Each column shows a model’s prediction for the same held-out test rows. Failed models are listed above and omitted here.")
+                with st.expander("View and download all model predictions", expanded=False):
+                    preview_rows = all_model_predictions.head(1000)
+                    if len(all_model_predictions) > len(preview_rows):
+                        st.caption(f"Showing the first {len(preview_rows):,} rows; the download contains all {len(all_model_predictions):,} test predictions.")
+                    if run["task"] == "Regression":
+                        preview_rows = preview_rows.round(4)
+                    st.dataframe(style_light_table(preview_rows), use_container_width=True, hide_index=True)
+                    st.download_button(
+                        "⬇️ Download all model predictions",
+                        all_model_predictions.to_csv(index=False).encode("utf-8"),
+                        "all_model_predictions.csv",
+                        "text/csv",
+                    )
+
+            display_options = list(valid_results.keys())
+            display_index = display_options.index(recommended_model) if recommended_model in display_options else 0
+            display_model = st.selectbox("Explore predictions for", display_options, index=display_index, key=f"display_model_{run['task']}")
             selected_result = valid_results[display_model]
             actual = run["y_test"].to_numpy()
             predicted = selected_result["predictions"]
