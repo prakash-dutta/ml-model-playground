@@ -66,6 +66,18 @@ def render_app(task_override: str | None = None) -> None:
         h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.025em; }
         [data-testid="stSidebar"] { background: #111c32; }
         [data-testid="stSidebar"] * { color: #edf3ff; }
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] { color: #17243b !important; }
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] section,
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] { background: #f1f5fb !important; border: 1px solid #cbd5e1 !important; border-radius: 12px !important; }
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] { background: #ffffff !important; border: 1px solid #d7e0ec !important; border-radius: 10px !important; }
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] * { color: #17243b !important; -webkit-text-fill-color: #17243b !important; opacity: 1 !important; }
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] section *,
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] *,
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] * { color: #17243b !important; -webkit-text-fill-color: #17243b !important; opacity: 1 !important; }
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] button { background: #5369ec !important; border: 1px solid #5369ec !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; opacity: 1 !important; }
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] button * { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; fill: #ffffff !important; opacity: 1 !important; }
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] button[aria-label*="Remove"] { background: #e2e8f0 !important; border-color: #cbd5e1 !important; color: #26374f !important; }
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] button[aria-label*="Remove"] * { color: #26374f !important; -webkit-text-fill-color: #26374f !important; fill: #26374f !important; }
         [data-testid="stHeader"] { background: #111c32 !important; }
         [data-testid="stHeader"] * { color: #edf3ff !important; }
         [data-testid="stHeader"] svg { fill: #edf3ff !important; }
