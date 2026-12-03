@@ -46,6 +46,24 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stCaptionContainer"],
     [data-testid="stMain"] [data-testid="stCaptionContainer"] * { color: #52627a !important; }
     [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] { background: #fff; border-color: #dbe3ee; border-radius: 16px; }
+    /* Keep the two task cards the same height and their buttons on one baseline. */
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] { align-items: stretch !important; }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+      display: flex !important; flex-direction: column !important; align-self: stretch !important;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] > [data-testid="stVerticalBlock"] {
+      display: flex !important; flex: 1 1 auto !important; flex-direction: column !important;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] [data-testid="stVerticalBlockBorderWrapper"] {
+      display: flex !important; flex: 1 1 auto !important; flex-direction: column !important; width: 100% !important;
+      min-height: 330px !important; box-sizing: border-box !important;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] [data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] {
+      display: flex !important; flex: 1 1 auto !important; flex-direction: column !important;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] [data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:last-child {
+      margin-top: auto !important;
+    }
     #modellab-brand { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; opacity: 1 !important; text-shadow: 0 1px 2px rgba(0,0,0,.22); font-family: 'Space Grotesk', sans-serif; font-size: 2.4rem; line-height: 1.2; font-weight: 700; margin: .55rem 0; }
     .choice-hero { padding: 2rem 2.2rem; border-radius: 22px; margin: .5rem 0 1.6rem;
       background: radial-gradient(circle at 86% 15%, #586bea 0, transparent 34%), linear-gradient(120deg,#111c32,#263d66 72%,#344c80);
