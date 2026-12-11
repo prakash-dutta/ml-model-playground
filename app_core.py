@@ -166,8 +166,6 @@ def render_app(task_override: str | None = None) -> None:
         [data-testid="stSidebar"] .developer-socials { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.75rem; }
         [data-testid="stSidebar"] .developer-socials a { display:inline-flex; align-items:center; padding:.34rem .58rem; border:1px solid #52698d; border-radius:9px; background:rgba(255,255,255,.045); color:#eef2ff !important; font-size:.76rem; font-weight:700; text-decoration:none; transition:background .16s ease,border-color .16s ease,transform .16s ease; }
         [data-testid="stSidebar"] .developer-socials a:hover { transform:translateY(-1px); background:#30496e; border-color:#8293ff; color:#fff !important; }
-        [data-testid="stSidebar"] [data-testid="stLinkButton"] a { display: flex; justify-content: center; border: 0 !important; border-radius: 11px !important; background: linear-gradient(110deg,#5369ec,#7958d8) !important; color: #fff !important; font-weight: 700 !important; transition: transform .15s ease, box-shadow .15s ease; }
-        [data-testid="stSidebar"] [data-testid="stLinkButton"] a:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(83,105,236,.32); }
         .small-note { color: #65738a; font-size: .88rem; }
         @media (max-width:900px) { .hero { padding:1.6rem; } .hero-illustration { flex-basis:32%; } }
         @media (max-width:680px) { .hero { min-height:0; padding:1.5rem; } .hero-illustration { display:none; } }
@@ -195,14 +193,9 @@ def render_app(task_override: str | None = None) -> None:
         "name": "Prakash Dutta",
         "email": "rickydutta2005@gmail.com",
         "college": "Indian Institute of Information Technology Senapati, Manipur",
-        "phone": "7061910112",
-        "whatsapp": "https://web.whatsapp.com/",
         "socials": {
             "LinkedIn": "https://www.linkedin.com/in/prakash-dutta-b16552326/",
             "GitHub": "https://github.com/prakash-dutta",
-            "Instagram": "https://www.instagram.com/praku9_18?bqrl=MXdxbDN6bjVveHYwNA==",
-            "X": "",
-            "Portfolio": "",
         },
     }
 
@@ -589,16 +582,6 @@ def render_app(task_override: str | None = None) -> None:
             f'<div class="developer-socials">{visible_social_links}</div></div>'
         )
         st.markdown(profile_card, unsafe_allow_html=True)
-        with st.expander("✨ Connect with Prakash", expanded=False):
-            st.link_button("✉️ Open Gmail compose", gmail_compose_url, width="stretch")
-            if DEVELOPER_PROFILE["whatsapp"]:
-                whatsapp_url = DEVELOPER_PROFILE["whatsapp"]
-                if not whatsapp_url.startswith("https://wa.me/"):
-                    whatsapp_url = f"https://wa.me/{''.join(ch for ch in whatsapp_url if ch.isdigit())}"
-                st.link_button("🟢 Message on WhatsApp", whatsapp_url, width="stretch")
-            for label, url in DEVELOPER_PROFILE["socials"].items():
-                if url:
-                    st.link_button(f"↗️ {label}", url, width="stretch")
 
     st.markdown("### Your dataset")
     sample_rows, sample_cols, missing_cells, numeric_cols = st.columns(4)
