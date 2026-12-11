@@ -35,7 +35,7 @@ st.markdown(
     .ml-creator-college { margin:.75rem 0; color:#d1dcef !important; font-size:.88rem; line-height:1.5; }
     .ml-creator-email { display:block; color:#d4ddff !important; font-size:.84rem; overflow-wrap:anywhere; text-decoration:none; }
     .ml-creator-links { display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.65rem; }
-    .ml-creator-links a { padding:.3rem .5rem; border:1px solid #465d84; border-radius:8px; color:#eef2ff !important; font-size:.76rem; font-weight:700; text-decoration:none; }
+    .ml-creator-links a { display:inline-flex; align-items:center; padding:.3rem .5rem; border:1px solid #465d84; border-radius:8px; color:#eef2ff !important; font-size:.76rem; font-weight:700; text-decoration:none; }
     .ml-creator-links a:hover { background:#344a70; border-color:#8293ff; }
     html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
     h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -.025em; }
@@ -164,7 +164,12 @@ with st.sidebar:
           <div class="ml-creator-head"><div class="ml-creator-avatar">PD</div><div><p class="ml-creator-label">CREATOR</p><p class="ml-creator-name">Prakash Dutta</p></div></div>
           <p class="ml-creator-college">Indian Institute of Information Technology Senapati, Manipur</p>
           <a class="ml-creator-email" href="mailto:rickydutta2005@gmail.com">✉ rickydutta2005@gmail.com</a>
-          <div class="ml-creator-links"><a href="tel:7061910112">☎ 7061910112</a><a href="https://wa.me/917061910112" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+          <div class="ml-creator-links">
+            <a href="https://www.linkedin.com/in/prakash-dutta-b16552326/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/prakash-dutta" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="tel:7061910112">☎ 7061910112</a>
+            <a href="https://wa.me/917061910112" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          </div>
         </div>
         """,
         unsafe_allow_html=True,
