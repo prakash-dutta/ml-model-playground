@@ -53,7 +53,7 @@ def render_app(task_override: str | None = None) -> None:
         <style>
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
         [data-testid="stSidebarNav"] { display: none !important; }
-        .stApp { background: radial-gradient(ellipse at 92% 0%,rgba(94,109,238,.075),transparent 30%),#f4f7fb; color: #15223a; }
+        .stApp { min-height:100vh; background:radial-gradient(ellipse at 8% 9%,rgba(118,134,255,.2),transparent 29%),radial-gradient(ellipse at 93% 73%,rgba(92,203,179,.16),transparent 27%),linear-gradient(145deg,#eef1ff 0%,#e6edf8 52%,#e9f4f1 100%); background-attachment:fixed; color:#15223a; }
         [data-testid="stAppViewContainer"], [data-testid="stMain"] { background: transparent !important; color: #17243b !important; }
         [data-testid="stMain"] { color: #15223a !important; }
         [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3,

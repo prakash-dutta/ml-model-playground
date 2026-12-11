@@ -39,7 +39,7 @@ st.markdown(
     .ml-creator-links a:hover { background:#344a70; border-color:#8293ff; }
     html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
     h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -.025em; }
-    .stApp { background: radial-gradient(ellipse at 86% 3%,rgba(99,102,241,.08),transparent 31%),#f4f7fb; color: #17243b; }
+    .stApp { min-height:100vh; background:radial-gradient(ellipse at 8% 9%,rgba(118,134,255,.2),transparent 29%),radial-gradient(ellipse at 93% 73%,rgba(92,203,179,.16),transparent 27%),linear-gradient(145deg,#eef1ff 0%,#e6edf8 52%,#e9f4f1 100%); background-attachment:fixed; color:#17243b; }
     [data-testid="stAppViewContainer"], [data-testid="stMain"] { background: transparent !important; color: #17243b !important; }
     [data-testid="stMain"] { color: #17243b !important; }
     [data-testid="stMain"] h2, [data-testid="stMain"] h3,
