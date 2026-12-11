@@ -78,6 +78,8 @@ def render_app(task_override: str | None = None) -> None:
         [data-testid="stSidebar"] [data-testid="stFileUploader"] button * { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; fill: #ffffff !important; opacity: 1 !important; }
         [data-testid="stSidebar"] [data-testid="stFileUploader"] button[aria-label*="Remove"] { background: #e2e8f0 !important; border-color: #cbd5e1 !important; color: #26374f !important; }
         [data-testid="stSidebar"] [data-testid="stFileUploader"] button[aria-label*="Remove"] * { color: #26374f !important; -webkit-text-fill-color: #26374f !important; fill: #26374f !important; }
+        [data-testid="stSidebar"] [data-testid="stAlert"] { background:#263b60 !important; border:1px solid #52698d !important; color:#f3f6ff !important; opacity:1 !important; }
+        [data-testid="stSidebar"] [data-testid="stAlert"] *, [data-testid="stSidebar"] [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * { color:#f3f6ff !important; -webkit-text-fill-color:#f3f6ff !important; fill:#f3f6ff !important; opacity:1 !important; }
         [data-testid="stHeader"] { background: #111c32 !important; }
         [data-testid="stHeader"] * { color: #edf3ff !important; }
         [data-testid="stHeader"] svg { fill: #edf3ff !important; }

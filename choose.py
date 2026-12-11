@@ -48,6 +48,16 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stMarkdownContainer"] * { color: #23324a !important; }
     [data-testid="stMain"] [data-testid="stCaptionContainer"],
     [data-testid="stMain"] [data-testid="stCaptionContainer"] * { color: #52627a !important; }
+    /* The global markdown contrast rule is intentionally dark; restore light text in the dark hero. */
+    [data-testid="stMain"] .choice-hero .hero-eyebrow,
+    [data-testid="stMain"] .choice-hero .hero-chip,
+    [data-testid="stMain"] .choice-hero .hero-visual-label,
+    [data-testid="stMain"] .choice-hero .hero-visual-label span,
+    [data-testid="stMain"] .choice-hero .hero-visual-note,
+    [data-testid="stMain"] .choice-hero .hero-visual-note span { color:#edf2ff !important; -webkit-text-fill-color:#edf2ff !important; opacity:1 !important; }
+    [data-testid="stMain"] .proof-item .proof-value { color:#4f46e5 !important; -webkit-text-fill-color:#4f46e5 !important; }
+    [data-testid="stMain"] .proof-item .proof-label { color:#58677e !important; -webkit-text-fill-color:#58677e !important; }
+    [data-testid="stMain"] .task-kicker { color:#5969d8 !important; -webkit-text-fill-color:#5969d8 !important; }
     [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] { background: #fff; border-color: #dbe3ee; border-radius: 18px; }
     /* Keep the two task cards the same height and their buttons on one baseline. */
     [data-testid="stMain"] [data-testid="stHorizontalBlock"] { align-items: stretch !important; }
