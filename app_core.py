@@ -53,8 +53,8 @@ def render_app(task_override: str | None = None) -> None:
         <style>
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
         [data-testid="stSidebarNav"] { display: none !important; }
-        .stApp { background: #f4f7fb; color: #15223a; }
-        [data-testid="stAppViewContainer"], [data-testid="stMain"] { background-color: #f4f7fb !important; color: #17243b !important; }
+        .stApp { background: radial-gradient(ellipse at 92% 0%,rgba(94,109,238,.075),transparent 30%),#f4f7fb; color: #15223a; }
+        [data-testid="stAppViewContainer"], [data-testid="stMain"] { background: transparent !important; color: #17243b !important; }
         [data-testid="stMain"] { color: #15223a !important; }
         [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3,
         [data-testid="stMain"] p, [data-testid="stMain"] label,
@@ -64,7 +64,7 @@ def render_app(task_override: str | None = None) -> None:
         [data-testid="stMain"] .hero .eyebrow { color: #c7d2fe !important; }
         html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
         h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.025em; }
-        [data-testid="stSidebar"] { background: #111c32; }
+        [data-testid="stSidebar"] { background: radial-gradient(ellipse at 100% 0%,rgba(94,109,238,.18),transparent 35%),linear-gradient(180deg,#101a2e,#142440 72%,#192b48); }
         [data-testid="stSidebar"] * { color: #edf3ff; }
         [data-testid="stSidebar"] [data-testid="stFileUploader"] { color: #17243b !important; }
         [data-testid="stSidebar"] [data-testid="stFileUploader"] section,
@@ -103,18 +103,36 @@ def render_app(task_override: str | None = None) -> None:
         [data-testid="stMain"] [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * { color: #173b70 !important; -webkit-text-fill-color: #173b70 !important; opacity: 1 !important; }
         [data-testid="stSidebar"] [data-baseweb="tag"] { background: #5369ec !important; }
         [data-testid="stSidebar"] [data-baseweb="tag"] * { color: #fff !important; }
-        .hero { padding: 1.7rem 2rem; border-radius: 22px; margin: .4rem 0 1.4rem;
-          background: radial-gradient(circle at 85% 15%, #5468e8 0, transparent 34%), linear-gradient(120deg,#111c32,#263d66 72%,#344c80);
-          color: #fff; box-shadow: 0 14px 35px rgba(27,45,83,.18); }
-        .hero h1 { color: #fff; font-size: 2.3rem; margin: 0 0 .3rem; }
-        .hero p { color: #d6e2ff; margin: 0; font-size: 1rem; }
-        .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700; color: #b7c8ff; margin-bottom: .5rem; }
-        div[data-testid="stMetric"] { background: #fff; border: 1px solid #e5eaf3; padding: 1rem 1.1rem; border-radius: 16px; box-shadow: 0 4px 14px rgba(22,43,76,.04); }
+        .hero { position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:2rem; min-height:205px; padding:1.9rem 2.2rem; border:1px solid rgba(255,255,255,.12); border-radius:24px; margin:.35rem 0 1.45rem;
+          background:radial-gradient(circle at 82% 14%,rgba(113,132,255,.64) 0,transparent 34%),radial-gradient(circle at 74% 120%,rgba(67,210,190,.16) 0,transparent 35%),linear-gradient(118deg,#0c1830 0%,#1b3158 58%,#4058a2 100%);
+          color:#fff; box-shadow:0 18px 42px rgba(27,45,83,.18); }
+        .hero::after { content:""; position:absolute; z-index:-1; width:330px; height:330px; right:-140px; top:-205px; border:1px solid rgba(221,229,255,.18); border-radius:50%; box-shadow:0 0 0 28px rgba(221,229,255,.035),0 0 0 60px rgba(221,229,255,.025); }
+        .hero-copy { position:relative; z-index:1; max-width:670px; }
+        .hero h1 { color:#fff; font-size:clamp(2.25rem,4vw,3.25rem); line-height:1.05; margin:.5rem 0 .65rem; }
+        .hero p { color:#e4ebff; margin:0; font-size:1.02rem; line-height:1.6; }
+        .eyebrow { display:flex; align-items:center; gap:.55rem; text-transform:uppercase; letter-spacing:.14em; font-size:.72rem; font-weight:800; color:#c7d2fe; margin-bottom:.5rem; }
+        .hero-dot { width:8px; height:8px; flex:0 0 8px; border-radius:50%; background:#63e4c4; box-shadow:0 0 0 5px rgba(99,228,196,.12),0 0 15px rgba(99,228,196,.7); }
+        .hero-tags { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1rem; }
+        .hero-tags span { padding:.32rem .62rem; border:1px solid rgba(219,228,255,.2); border-radius:999px; background:rgba(255,255,255,.07); color:#e8edff; font-size:.7rem; font-weight:700; letter-spacing:.06em; }
+        .hero-illustration { flex:0 0 min(34%,340px); min-height:145px; padding:.8rem 1rem .65rem; border:1px solid rgba(216,226,255,.22); border-radius:18px; background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045)); box-shadow:inset 0 1px rgba(255,255,255,.14),0 18px 32px rgba(6,13,29,.16); backdrop-filter:blur(8px); }
+        .hero-illustration-label { color:#d8e1ff; font-size:.66rem; font-weight:800; letter-spacing:.14em; }
+        .hero-illustration svg { display:block; width:100%; height:100px; margin:.1rem 0 0; }
+        .hero-illustration-note { display:flex; justify-content:space-between; color:#e2e9ff; font-size:.65rem; font-weight:700; letter-spacing:.07em; }
+        [data-testid="stMain"] h3, [data-testid="stMain"] h4 { padding-left:.65rem; border-left:3px solid #7282f5; }
+        [data-testid="stSidebar"] h3 { padding-left:0; border-left:0; }
+        div[data-testid="stMetric"] { position:relative; overflow:hidden; background:linear-gradient(150deg,#fff,#fbfcff); border:1px solid #e1e8f2; padding:1rem 1.1rem; border-radius:17px; box-shadow:0 6px 18px rgba(22,43,76,.045); transition:transform .17s ease,box-shadow .17s ease,border-color .17s ease; }
+        div[data-testid="stMetric"]::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#5369ec,#9a68e8,#58cbb5); opacity:.85; }
+        div[data-testid="stMetric"]:hover { transform:translateY(-2px); border-color:#c5cef8; box-shadow:0 12px 25px rgba(44,62,125,.1); }
         [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] *,
         [data-testid="stMetricValue"], [data-testid="stMetricValue"] * { color: #17243b !important; }
         [data-testid="stMetricLabel"] { color: #5a6a82 !important; }
-        div.stButton > button[kind="primary"] { border: 0; border-radius: 12px; background: linear-gradient(110deg,#5369ec,#7958d8); font-weight: 700; min-height: 2.8rem; }
-        div.stButton > button { border-radius: 11px; }
+        div.stButton > button[kind="primary"] { border:0; border-radius:12px; background:linear-gradient(110deg,#5369ec,#7958d8); font-weight:700; min-height:2.8rem; box-shadow:0 7px 18px rgba(83,105,236,.2); transition:transform .16s ease,box-shadow .16s ease,filter .16s ease; }
+        div.stButton > button[kind="primary"]:hover { transform:translateY(-2px); box-shadow:0 12px 23px rgba(83,105,236,.3); filter:brightness(1.04); }
+        div.stButton > button { border-radius:11px; transition:transform .16s ease,border-color .16s ease; }
+        [data-testid="stMain"] [data-testid="stPlotlyChart"] { overflow:hidden; border:1px solid #e3e9f2; border-radius:17px; background:#fff; box-shadow:0 7px 20px rgba(22,43,76,.045); }
+        [data-testid="stMain"] [data-testid="stDataFrame"] { overflow:hidden; border:1px solid #e1e8f2; border-radius:14px; background:#fff; box-shadow:0 5px 16px rgba(22,43,76,.035); }
+        [data-testid="stMain"] [data-baseweb="select"] > div:focus-within,
+        [data-testid="stMain"] input:focus, [data-testid="stSidebar"] input:focus { border-color:#6878ef !important; box-shadow:0 0 0 3px rgba(83,105,236,.15) !important; }
         [data-testid="stExpander"] { border: 1px solid #e3e9f2; border-radius: 14px; background: #fff; }
         [data-testid="stMain"] [data-testid="stExpander"] [data-testid="stMarkdownContainer"],
         [data-testid="stMain"] [data-testid="stExpander"] [data-testid="stMarkdownContainer"] * { color: #23324a !important; }
@@ -146,6 +164,9 @@ def render_app(task_override: str | None = None) -> None:
         [data-testid="stSidebar"] [data-testid="stLinkButton"] a { display: flex; justify-content: center; border: 0 !important; border-radius: 11px !important; background: linear-gradient(110deg,#5369ec,#7958d8) !important; color: #fff !important; font-weight: 700 !important; transition: transform .15s ease, box-shadow .15s ease; }
         [data-testid="stSidebar"] [data-testid="stLinkButton"] a:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(83,105,236,.32); }
         .small-note { color: #65738a; font-size: .88rem; }
+        @media (max-width:900px) { .hero { padding:1.6rem; } .hero-illustration { flex-basis:32%; } }
+        @media (max-width:680px) { .hero { min-height:0; padding:1.5rem; } .hero-illustration { display:none; } }
+        @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; } }
         </style>
         """,
         unsafe_allow_html=True,
@@ -179,9 +200,21 @@ def render_app(task_override: str | None = None) -> None:
         },
     }
 
+    hero_scope = f"{html.escape(task_override).upper()} WORKSPACE" if task_override else "SUPERVISED LEARNING WORKSPACE"
     st.markdown(
-        '<div class="hero"><div class="eyebrow">Interactive machine learning workspace</div>'
-        '<h1>ModelLab</h1><p>Choose your prediction problem, then explore data and suitable models.</p></div>',
+        '<div class="hero"><div class="hero-copy">'
+        f'<div class="eyebrow"><span class="hero-dot"></span>{hero_scope}</div>'
+        '<h1>ModelLab</h1><p>Explore your data, train a model, and see how its predictions hold up.</p>'
+        '<div class="hero-tags"><span>DATA EXPLORATION</span><span>MODEL TRAINING</span><span>RESULTS YOU CAN INSPECT</span></div>'
+        '</div><div class="hero-illustration" aria-hidden="true">'
+        '<div class="hero-illustration-label">A MODEL LEARNS FROM PATTERNS</div>'
+        '<svg viewBox="0 0 320 110" role="presentation">'
+        '<defs><linearGradient id="workspaceLine" x1="0" x2="1"><stop offset="0" stop-color="#64e0c3"/><stop offset="1" stop-color="#a9b3ff"/></linearGradient></defs>'
+        '<path d="M16 84 C52 82 59 56 92 64 S134 82 164 52 S211 55 239 34 S282 27 304 16" fill="none" stroke="url(#workspaceLine)" stroke-width="3.2" stroke-linecap="round"/>'
+        '<path d="M16 96 H304 M16 64 H304 M16 32 H304" stroke="rgba(226,235,255,.13)" stroke-width="1"/>'
+        '<circle cx="16" cy="84" r="4.5" fill="#64e0c3"/><circle cx="92" cy="64" r="4.5" fill="#78d7dc"/><circle cx="164" cy="52" r="4.5" fill="#8cc7ec"/><circle cx="239" cy="34" r="4.5" fill="#9eafff"/><circle cx="304" cy="16" r="4.5" fill="#c0c8ff"/>'
+        '</svg><div class="hero-illustration-note"><span>INPUT</span><span>LEARNING</span><span>PREDICTION</span></div>'
+        '</div></div>',
         unsafe_allow_html=True,
     )
 
@@ -402,7 +435,7 @@ def render_app(task_override: str | None = None) -> None:
         if task_override:
             task = task_override
             st.markdown(f"### {task} workspace")
-            if st.button("← Choose a different problem", use_container_width=True):
+            if st.button("← Choose a different problem", width="stretch"):
                 st.switch_page("choose.py")
         else:
             st.markdown("### 00 · Choose your problem")
@@ -529,7 +562,7 @@ def render_app(task_override: str | None = None) -> None:
         train_button = st.button(
             "🚀 Train and explore",
             type="primary",
-            use_container_width=True,
+            width="stretch",
             disabled=(mode == "Compare models" and not models_to_train),
         )
         st.divider()
@@ -545,15 +578,15 @@ def render_app(task_override: str | None = None) -> None:
         )
         st.markdown(profile_card, unsafe_allow_html=True)
         with st.expander("✨ Connect with Prakash", expanded=False):
-            st.link_button("✉️ Open Gmail compose", gmail_compose_url, use_container_width=True)
+            st.link_button("✉️ Open Gmail compose", gmail_compose_url, width="stretch")
             if DEVELOPER_PROFILE["whatsapp"]:
                 whatsapp_url = DEVELOPER_PROFILE["whatsapp"]
                 if not whatsapp_url.startswith("https://wa.me/"):
                     whatsapp_url = f"https://wa.me/{''.join(ch for ch in whatsapp_url if ch.isdigit())}"
-                st.link_button("🟢 Message on WhatsApp", whatsapp_url, use_container_width=True)
+                st.link_button("🟢 Message on WhatsApp", whatsapp_url, width="stretch")
             for label, url in DEVELOPER_PROFILE["socials"].items():
                 if url:
-                    st.link_button(f"↗️ {label}", url, use_container_width=True)
+                    st.link_button(f"↗️ {label}", url, width="stretch")
 
     st.markdown("### Your dataset")
     sample_rows, sample_cols, missing_cells, numeric_cols = st.columns(4)
@@ -562,12 +595,12 @@ def render_app(task_override: str | None = None) -> None:
     missing_cells.metric("Missing cells", f"{int(data.isna().sum().sum()):,}", help="The missing-value panel in the sidebar lets you choose how selected feature columns are handled.")
     numeric_cols.metric("Numeric columns", f"{len(data.select_dtypes(include=np.number).columns):,}")
     with st.expander("Preview dataset", expanded=False):
-        st.dataframe(style_light_table(data.head(12)), use_container_width=True, hide_index=True)
+        st.dataframe(style_light_table(data.head(12)), width="stretch", hide_index=True)
         missing_profile = data.isna().sum().rename("Missing cells").rename_axis("Column").reset_index()
         missing_profile = missing_profile[missing_profile["Missing cells"] > 0]
         if not missing_profile.empty:
             st.markdown("**Missing values by column**")
-            st.dataframe(style_light_table(missing_profile), use_container_width=True, hide_index=True)
+            st.dataframe(style_light_table(missing_profile), width="stretch", hide_index=True)
         else:
             st.caption("There are no missing values in this dataset.")
 
@@ -598,7 +631,7 @@ def render_app(task_override: str | None = None) -> None:
         })
     with st.expander("Column types and missing-value handling", expanded=bool(data.isna().sum().sum())):
         st.caption("All columns are listed here, including text/category columns. The handling rule reflects your current sidebar choices.")
-        st.dataframe(style_light_table(pd.DataFrame(column_overview)), use_container_width=True, hide_index=True)
+        st.dataframe(style_light_table(pd.DataFrame(column_overview)), width="stretch", hide_index=True)
 
     st.markdown("### Explore your data · Before training")
     st.caption("These charts describe the uploaded dataset before a model is trained. Choose a feature to see how it relates to the target.")
@@ -615,7 +648,7 @@ def render_app(task_override: str | None = None) -> None:
                     color_discrete_sequence=["#5369ec"],
                 )
                 target_distribution.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", yaxis_title="Rows", margin=dict(l=10, r=10, t=60, b=10))
-                st.plotly_chart(target_distribution, use_container_width=True, theme=None)
+                st.plotly_chart(target_distribution, width="stretch", theme=None)
             else:
                 st.info("Choose a numeric target to preview its distribution for Regression.")
         else:
@@ -634,7 +667,7 @@ def render_app(task_override: str | None = None) -> None:
                     color_discrete_sequence=px.colors.qualitative.Bold,
                 )
                 target_distribution.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", showlegend=False, margin=dict(l=10, r=10, t=60, b=10))
-                st.plotly_chart(target_distribution, use_container_width=True, theme=None)
+                st.plotly_chart(target_distribution, width="stretch", theme=None)
             else:
                 st.info("The selected target has no labeled values to preview.")
 
@@ -648,7 +681,7 @@ def render_app(task_override: str | None = None) -> None:
                     if not relationship_frame.empty:
                         relationship_chart = px.scatter(relationship_frame, x=preview_feature, y=target, title=f"{preview_feature} vs. {target}", opacity=0.7, color_discrete_sequence=["#5369ec"])
                         relationship_chart.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=60, b=10))
-                        st.plotly_chart(relationship_chart, use_container_width=True, theme=None)
+                        st.plotly_chart(relationship_chart, width="stretch", theme=None)
                     else:
                         st.info("There are not enough numeric values in this feature and target to draw a chart.")
                 else:
@@ -658,7 +691,7 @@ def render_app(task_override: str | None = None) -> None:
                     if not relationship_frame.empty:
                         relationship_chart = px.box(relationship_frame, x="Category", y=target, title=f"{target} by {preview_feature}", points="outliers", color="Category", color_discrete_sequence=px.colors.qualitative.Bold)
                         relationship_chart.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", showlegend=False, margin=dict(l=10, r=10, t=60, b=10))
-                        st.plotly_chart(relationship_chart, use_container_width=True, theme=None)
+                        st.plotly_chart(relationship_chart, width="stretch", theme=None)
                     else:
                         st.info("There are no observed feature values to compare with this target.")
             elif pd.api.types.is_numeric_dtype(data[preview_feature]) and not pd.api.types.is_bool_dtype(data[preview_feature]):
@@ -666,7 +699,7 @@ def render_app(task_override: str | None = None) -> None:
                 if not relationship_frame.empty:
                     relationship_chart = px.box(relationship_frame, x="Class", y=preview_feature, color="Class", title=f"{preview_feature} across {target} classes", points="outliers", color_discrete_sequence=px.colors.qualitative.Bold)
                     relationship_chart.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", showlegend=False, margin=dict(l=10, r=10, t=60, b=10))
-                    st.plotly_chart(relationship_chart, use_container_width=True, theme=None)
+                    st.plotly_chart(relationship_chart, width="stretch", theme=None)
                 else:
                     st.info("There are no numeric feature values with labeled targets to plot.")
             else:
@@ -678,7 +711,7 @@ def render_app(task_override: str | None = None) -> None:
                     plot_frame = class_counts.rename_axis("Feature category").reset_index().melt(id_vars="Feature category", var_name="Class", value_name="Rows")
                     relationship_chart = px.bar(plot_frame, x="Feature category", y="Rows", color="Class", barmode="stack", title=f"Class counts by {preview_feature}", color_discrete_sequence=px.colors.qualitative.Bold)
                     relationship_chart.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=60, b=10))
-                    st.plotly_chart(relationship_chart, use_container_width=True, theme=None)
+                    st.plotly_chart(relationship_chart, width="stretch", theme=None)
                 else:
                     st.info("There are no feature categories with labeled targets to plot.")
         else:
@@ -853,7 +886,7 @@ def render_app(task_override: str | None = None) -> None:
         st.markdown("### Results studio")
         with st.expander("Missing values handled for this run", expanded=bool(run.get("handling_report"))):
             if run.get("handling_report"):
-                st.dataframe(style_light_table(pd.DataFrame(run["handling_report"])), use_container_width=True, hide_index=True)
+                st.dataframe(style_light_table(pd.DataFrame(run["handling_report"])), width="stretch", hide_index=True)
                 st.caption("Mean, median, and mode are calculated using training rows only, then applied to the test rows.")
             else:
                 st.success("No missing values needed handling for this run.")
@@ -894,7 +927,7 @@ def render_app(task_override: str | None = None) -> None:
                 st.success(f"Recommended for {better_metric}: {top_model['Model']} · score {score_label} · fit time {top_model['Fit time (s)']:.2f} seconds")
                 st.caption("The recommendation is based on this run’s held-out test split. Scores can change with a different split or metric.")
                 styled_ordered = style_light_table(ordered).format(summary_format)
-                st.dataframe(styled_ordered, use_container_width=True, hide_index=True)
+                st.dataframe(styled_ordered, width="stretch", hide_index=True)
                 st.download_button(
                     "⬇️ Download model score table",
                     ordered.to_csv(index=False).encode("utf-8"),
@@ -903,7 +936,7 @@ def render_app(task_override: str | None = None) -> None:
                 )
                 bar = px.bar(ordered, x="Model", y=better_metric, color="Model", title=f"Models ranked by {better_metric}", text_auto=".3f", color_discrete_sequence=px.colors.qualitative.Bold)
                 bar.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), showlegend=False, plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=60, b=10))
-                st.plotly_chart(bar, use_container_width=True, theme=None)
+                st.plotly_chart(bar, width="stretch", theme=None)
 
                 st.markdown("#### Test predictions from every model")
                 prediction_rows = {"Test row": np.arange(1, len(run["y_test"]) + 1)}
@@ -923,7 +956,7 @@ def render_app(task_override: str | None = None) -> None:
                         st.caption(f"Showing the first {len(preview_rows):,} rows; the download contains all {len(all_model_predictions):,} test predictions.")
                     if run["task"] == "Regression":
                         preview_rows = preview_rows.round(4)
-                    st.dataframe(style_light_table(preview_rows), use_container_width=True, hide_index=True)
+                    st.dataframe(style_light_table(preview_rows), width="stretch", hide_index=True)
                     st.download_button(
                         "⬇️ Download all model predictions",
                         all_model_predictions.to_csv(index=False).encode("utf-8"),
@@ -952,12 +985,12 @@ def render_app(task_override: str | None = None) -> None:
                     high = float(max(np.max(actual), np.max(predicted)))
                     scatter.add_shape(type="line", x0=low, y0=low, x1=high, y1=high, line=dict(color="#334155", dash="dash"))
                     scatter.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=60, b=10))
-                    st.plotly_chart(scatter, use_container_width=True, theme=None)
+                    st.plotly_chart(scatter, width="stretch", theme=None)
                 with plot_right:
                     residual_df = pd.DataFrame({"Residual": actual - predicted})
                     residual = px.histogram(residual_df, x="Residual", nbins=30, title="Prediction error distribution", color_discrete_sequence=["#6b63dc"])
                     residual.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=60, b=10), yaxis_title="Rows")
-                    st.plotly_chart(residual, use_container_width=True, theme=None)
+                    st.plotly_chart(residual, width="stretch", theme=None)
                 residual_scatter_data = pd.DataFrame({"Predicted value": predicted, "Residual": actual - predicted, "Actual value": actual})
                 residual_scatter = px.scatter(
                     residual_scatter_data,
@@ -970,7 +1003,7 @@ def render_app(task_override: str | None = None) -> None:
                 )
                 residual_scatter.add_hline(y=0, line_dash="dash", line_color="#334155")
                 residual_scatter.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=60, b=10))
-                st.plotly_chart(residual_scatter, use_container_width=True, theme=None)
+                st.plotly_chart(residual_scatter, width="stretch", theme=None)
                 st.caption("A random cloud around zero is generally a good sign. Curves or widening spread can point to patterns the model has not captured.")
                 prediction_table = pd.DataFrame({"Actual": actual, "Predicted": predicted, "Error": actual - predicted})
             else:
@@ -988,7 +1021,7 @@ def render_app(task_override: str | None = None) -> None:
                     matrix_frame = pd.DataFrame(matrix, index=run["class_names"], columns=run["class_names"])
                     matrix_plot = px.imshow(matrix_frame, text_auto=True, aspect="auto", color_continuous_scale="Blues", title="Confusion matrix", labels={"x": "Predicted", "y": "Actual", "color": "Rows"})
                     matrix_plot.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=60, b=10))
-                    st.plotly_chart(matrix_plot, use_container_width=True, theme=None)
+                    st.plotly_chart(matrix_plot, width="stretch", theme=None)
                 with plot_right:
                     class_order = run["class_names"]
                     actual_counts = pd.Series(actual_labels).value_counts().reindex(class_order, fill_value=0)
@@ -997,7 +1030,7 @@ def render_app(task_override: str | None = None) -> None:
                     class_counts = class_counts.melt(id_vars="Class", var_name="Set", value_name="Rows")
                     class_plot = px.bar(class_counts, x="Class", y="Rows", color="Set", barmode="group", title="Actual vs predicted class counts", color_discrete_sequence=["#5369ec", "#42b7a5"])
                     class_plot.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=60, b=10))
-                    st.plotly_chart(class_plot, use_container_width=True, theme=None)
+                    st.plotly_chart(class_plot, width="stretch", theme=None)
                 class_precision, class_recall, class_f1, _ = precision_recall_fscore_support(
                     actual,
                     predicted,
@@ -1021,18 +1054,18 @@ def render_app(task_override: str | None = None) -> None:
                     color_discrete_sequence=["#5369ec", "#42b7a5", "#f59e0b"],
                 )
                 class_metric_plot.update_layout(template="plotly_white", font=dict(color="#25334a", family="DM Sans"), title_font=dict(color="#17243b"), plot_bgcolor="white", paper_bgcolor="white", margin=dict(l=10, r=10, t=60, b=10), yaxis_title="Score")
-                st.plotly_chart(class_metric_plot, use_container_width=True, theme=None)
+                st.plotly_chart(class_metric_plot, width="stretch", theme=None)
                 st.caption("Class-level scores show which labels are easier or harder for the model to identify.")
                 prediction_table = pd.DataFrame({"Actual class": actual_labels, "Predicted class": predicted_labels, "Correct": actual_labels == predicted_labels})
 
             with st.expander("Inspect and download test predictions", expanded=False):
                 table_data = prediction_table.round(4) if run["task"] == "Regression" else prediction_table
-                st.dataframe(style_light_table(table_data), use_container_width=True, hide_index=True)
+                st.dataframe(style_light_table(table_data), width="stretch", hide_index=True)
                 st.download_button("⬇️ Download predictions CSV", prediction_table.to_csv(index=False).encode("utf-8"), "model_predictions.csv", "text/csv")
 
             st.markdown("#### Dataset after missing values handled")
             st.caption(f"Showing the selected model columns after applying your rules · {len(run['model_ready_dataset']):,} usable rows · target-missing and drop-rule rows are excluded.")
-            st.dataframe(style_light_table(run["model_ready_dataset"].head(50)), use_container_width=True, hide_index=True)
+            st.dataframe(style_light_table(run["model_ready_dataset"].head(50)), width="stretch", hide_index=True)
             st.download_button(
                 "⬇️ Download filled dataset CSV",
                 run["model_ready_dataset"].to_csv(index=False).encode("utf-8"),

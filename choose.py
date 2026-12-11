@@ -7,6 +7,7 @@ st.set_page_config(page_title="ModelLab | Choose a problem", page_icon="✳️",
 st.markdown(
     """
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
     [data-testid="stSidebarNav"] { display: none !important; }
     [data-testid="stSidebar"] { background: linear-gradient(180deg,#111c32 0%,#172844 100%) !important; }
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] { color: #eaf0ff !important; }
@@ -36,8 +37,10 @@ st.markdown(
     .ml-creator-links { display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.65rem; }
     .ml-creator-links a { padding:.3rem .5rem; border:1px solid #465d84; border-radius:8px; color:#eef2ff !important; font-size:.76rem; font-weight:700; text-decoration:none; }
     .ml-creator-links a:hover { background:#344a70; border-color:#8293ff; }
-    .stApp { background: #f4f7fb; color: #17243b; }
-    [data-testid="stAppViewContainer"], [data-testid="stMain"] { background-color: #f4f7fb !important; color: #17243b !important; }
+    html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -.025em; }
+    .stApp { background: radial-gradient(ellipse at 86% 3%,rgba(99,102,241,.08),transparent 31%),#f4f7fb; color: #17243b; }
+    [data-testid="stAppViewContainer"], [data-testid="stMain"] { background: transparent !important; color: #17243b !important; }
     [data-testid="stMain"] { color: #17243b !important; }
     [data-testid="stMain"] h2, [data-testid="stMain"] h3,
     [data-testid="stMain"] p, [data-testid="stMain"] label,
@@ -45,7 +48,7 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stMarkdownContainer"] * { color: #23324a !important; }
     [data-testid="stMain"] [data-testid="stCaptionContainer"],
     [data-testid="stMain"] [data-testid="stCaptionContainer"] * { color: #52627a !important; }
-    [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] { background: #fff; border-color: #dbe3ee; border-radius: 16px; }
+    [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] { background: #fff; border-color: #dbe3ee; border-radius: 18px; }
     /* Keep the two task cards the same height and their buttons on one baseline. */
     [data-testid="stMain"] [data-testid="stHorizontalBlock"] { align-items: stretch !important; }
     [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
@@ -57,6 +60,13 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stHorizontalBlock"] [data-testid="stVerticalBlockBorderWrapper"] {
       display: flex !important; flex: 1 1 auto !important; flex-direction: column !important; width: 100% !important;
       min-height: 330px !important; box-sizing: border-box !important;
+      background: linear-gradient(155deg,#fff 0%,#f9fbff 100%) !important;
+      border: 1px solid #dbe3ee !important; border-radius: 20px !important;
+      box-shadow: 0 10px 26px rgba(30,48,83,.055);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] [data-testid="stVerticalBlockBorderWrapper"]:hover {
+      transform: translateY(-4px); border-color: #a8b4ff !important; box-shadow: 0 18px 38px rgba(55,72,145,.13);
     }
     [data-testid="stMain"] [data-testid="stHorizontalBlock"] [data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] {
       display: flex !important; flex: 1 1 auto !important; flex-direction: column !important;
@@ -64,10 +74,35 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stHorizontalBlock"] [data-testid="stVerticalBlockBorderWrapper"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:last-child {
       margin-top: auto !important;
     }
-    #modellab-brand { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; opacity: 1 !important; text-shadow: 0 1px 2px rgba(0,0,0,.22); font-family: 'Space Grotesk', sans-serif; font-size: 2.4rem; line-height: 1.2; font-weight: 700; margin: .55rem 0; }
-    .choice-hero { padding: 2rem 2.2rem; border-radius: 22px; margin: .5rem 0 1.6rem;
-      background: radial-gradient(circle at 86% 15%, #586bea 0, transparent 34%), linear-gradient(120deg,#111c32,#263d66 72%,#344c80);
-      color: #fff; box-shadow: 0 14px 35px rgba(27,45,83,.18); }
+    #modellab-brand { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; opacity: 1 !important; text-shadow: 0 2px 16px rgba(0,0,0,.18); font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.7rem,5vw,4rem); line-height: 1.05; font-weight: 700; margin: .55rem 0 .75rem; }
+    .choice-hero { position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:2rem; min-height:245px; padding:2.25rem 2.6rem; border:1px solid rgba(255,255,255,.12); border-radius:26px; margin:.35rem 0 1.15rem;
+      background: radial-gradient(circle at 82% 18%,rgba(120,136,255,.7) 0,transparent 33%),radial-gradient(circle at 72% 120%,rgba(67,210,190,.18) 0,transparent 35%),linear-gradient(118deg,#0c1830 0%,#1b3158 58%,#4058a2 100%);
+      color:#fff; box-shadow:0 20px 48px rgba(27,45,83,.2); }
+    .choice-hero::after { content:""; position:absolute; z-index:-1; width:420px; height:420px; right:-150px; top:-250px; border:1px solid rgba(221,229,255,.18); border-radius:50%; box-shadow:0 0 0 30px rgba(221,229,255,.035),0 0 0 64px rgba(221,229,255,.025); }
+    .hero-copy { position:relative; z-index:1; max-width:620px; }
+    .hero-eyebrow { display:flex; align-items:center; gap:.55rem; color:#d0d8ff; text-transform:uppercase; letter-spacing:.16em; font-size:.75rem; font-weight:800; }
+    .hero-pulse { width:8px; height:8px; border-radius:50%; background:#63e4c4; box-shadow:0 0 0 5px rgba(99,228,196,.12),0 0 15px rgba(99,228,196,.7); }
+    .hero-chips { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.2rem; }
+    .hero-chip { padding:.38rem .7rem; border:1px solid rgba(219,228,255,.2); border-radius:999px; background:rgba(255,255,255,.07); color:#e8edff; font-size:.8rem; font-weight:600; }
+    .hero-visual { position:relative; flex:0 0 min(40%,390px); min-height:175px; padding:1rem 1.1rem .85rem; border:1px solid rgba(216,226,255,.22); border-radius:20px; background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045)); box-shadow:inset 0 1px rgba(255,255,255,.14),0 18px 32px rgba(6,13,29,.16); backdrop-filter:blur(8px); }
+    .hero-visual-label { display:flex; justify-content:space-between; color:#d8e1ff; font-size:.68rem; font-weight:800; letter-spacing:.14em; }
+    .hero-visual svg { display:block; width:100%; height:112px; margin:.25rem 0 0; }
+    .hero-visual-note { display:flex; justify-content:space-between; color:#e2e9ff; font-size:.67rem; font-weight:700; letter-spacing:.08em; }
+    .proof-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin:0 0 2.1rem; }
+    .proof-item { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; border:1px solid #e1e8f3; border-radius:14px; background:rgba(255,255,255,.72); box-shadow:0 6px 18px rgba(30,48,83,.035); }
+    .proof-value { color:#4f46e5; font-family:'Space Grotesk',sans-serif; font-size:1.15rem; font-weight:700; white-space:nowrap; }
+    .proof-label { color:#58677e; font-size:.86rem; font-weight:600; line-height:1.3; }
+    .task-kicker { display:inline-flex; align-items:center; gap:.4rem; margin:.15rem 0 .2rem; color:#5969d8; font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] h3 { margin:.1rem 0 .5rem; font-size:1.6rem; }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] p { font-size:1.02rem; line-height:1.6; }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] [data-testid="stCaptionContainer"] { margin-top:.35rem; }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] div.stButton > button { box-shadow:0 8px 18px rgba(79,70,229,.2); transition:transform .16s ease,box-shadow .16s ease,filter .16s ease; }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] div.stButton > button:hover { transform:translateY(-2px); box-shadow:0 12px 24px rgba(79,70,229,.3); filter:brightness(1.04); }
+    .choice-note { display:flex; align-items:center; gap:.65rem; margin-top:1rem; padding:.85rem 1rem; border:1px solid #cbdcff; border-radius:14px; background:linear-gradient(100deg,#e8f2ff,#eff3ff); color:#244574; font-size:.94rem; }
+    .choice-note strong { color:#293f72; }
+    @media (max-width:850px) { .choice-hero { padding:1.8rem; } .hero-visual { flex-basis:36%; } .proof-strip { gap:.55rem; } .proof-item { padding:.7rem; } }
+    @media (max-width:650px) { .choice-hero { min-height:0; padding:1.55rem; } .hero-visual { display:none; } .proof-strip { grid-template-columns:1fr; margin-bottom:1.5rem; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; } }
     [data-testid="stMain"] [data-testid="stMarkdownContainer"] .choice-hero .eyebrow { color: #c7d2fe !important; text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700; }
     [data-testid="stMain"] [data-testid="stMarkdownContainer"] .choice-hero p { color: #e4ebff !important; font-size: 1.05rem; margin: 0; }
     div.stButton > button { min-height: 3.3rem; border-radius: 12px; font-weight: 700; }
@@ -78,9 +113,22 @@ st.markdown(
     [data-testid="stMain"] [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * { color: #1e3a8a !important; -webkit-text-fill-color: #1e3a8a !important; opacity: 1 !important; }
     </style>
     <div class="choice-hero">
-      <div class="eyebrow">Interactive machine learning workspace</div>
-      <div id="modellab-brand">ModelLab</div>
-      <p>Pick what you want your model to predict.</p>
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span class="hero-pulse"></span> Practical machine learning studio</div>
+        <div id="modellab-brand">ModelLab</div>
+        <p>Bring a dataset. Explore the patterns. See how different models perform.</p>
+        <div class="hero-chips"><span class="hero-chip">Regression</span><span class="hero-chip">Classification</span><span class="hero-chip">Model comparison</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-visual-label"><span>FROM DATA TO INSIGHT</span><span>01 — 03</span></div>
+        <svg viewBox="0 0 360 120" role="presentation">
+          <defs><linearGradient id="mlLine" x1="0" x2="1"><stop offset="0" stop-color="#64e0c3"/><stop offset="1" stop-color="#a9b3ff"/></linearGradient></defs>
+          <path d="M24 89 C66 86 73 58 111 67 S159 88 193 55 S249 58 280 36 S324 28 340 19" fill="none" stroke="url(#mlLine)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M24 102 H340 M24 70 H340 M24 38 H340" stroke="rgba(226,235,255,.13)" stroke-width="1"/>
+          <circle cx="24" cy="89" r="5" fill="#64e0c3"/><circle cx="111" cy="67" r="5" fill="#78d7dc"/><circle cx="193" cy="55" r="5" fill="#8cc7ec"/><circle cx="280" cy="36" r="5" fill="#9eafff"/><circle cx="340" cy="19" r="5" fill="#c0c8ff"/>
+        </svg>
+        <div class="hero-visual-note"><span>DATA</span><span>MODELS</span><span>RESULTS</span></div>
+      </div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -112,24 +160,34 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-st.markdown("## What do you want to predict?")
-st.caption("Predicting a number? Choose Regression. Predicting a label or category? Choose Classification.")
+st.markdown(
+    '<div class="proof-strip">'
+    '<div class="proof-item"><span class="proof-value">22</span><span class="proof-label">algorithms to explore</span></div>'
+    '<div class="proof-item"><span class="proof-value">CSV + Excel</span><span class="proof-label">bring your own dataset</span></div>'
+    '<div class="proof-item"><span class="proof-value">Before + after</span><span class="proof-label">understand the model results</span></div>'
+    '</div>',
+    unsafe_allow_html=True,
+)
+st.markdown("## Choose a prediction task")
+st.caption("Start with the kind of answer you want the model to produce.")
 regression, classification = st.columns(2, gap="large")
 
 with regression:
     with st.container(border=True):
+        st.markdown('<div class="task-kicker">TASK 01 · NUMERIC OUTPUT</div>', unsafe_allow_html=True)
         st.markdown("### 📈 Regression")
-        st.write("Predict a numeric value, such as a price, score, age, or amount.")
-        st.caption("Examples: Linear, Polynomial, Ridge, Lasso, Decision Tree, Random Forest")
-        if st.button("Choose Regression", type="primary", use_container_width=True):
+        st.write("Estimate a number, such as a price, score, age, or demand.")
+        st.caption("Explore linear, tree-based, boosting, and other regression models.")
+        if st.button("Explore regression", type="primary", width="stretch"):
             st.switch_page("pages/Regression.py")
 
 with classification:
     with st.container(border=True):
+        st.markdown('<div class="task-kicker">TASK 02 · CATEGORY OUTPUT</div>', unsafe_allow_html=True)
         st.markdown("### 🏷️ Classification")
-        st.write("Predict a category or text label, such as a class, status, or yes/no outcome.")
-        st.caption("Examples: Logistic Regression, Decision Tree, Random Forest, SVC, KNN")
-        if st.button("Choose Classification", type="primary", use_container_width=True):
+        st.write("Assign a label, such as a class, status, or yes/no outcome.")
+        st.caption("Explore logistic, tree-based, boosting, and other classification models.")
+        if st.button("Explore classification", type="primary", width="stretch"):
             st.switch_page("pages/Classification.py")
 
-st.info("Tip: a numeric target usually means Regression. A target made of labels or categories usually means Classification.")
+st.markdown('<div class="choice-note"><span>✦</span><span><strong>Quick guide:</strong> predict a number with Regression; predict a label or category with Classification.</span></div>', unsafe_allow_html=True)
